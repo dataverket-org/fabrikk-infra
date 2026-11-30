@@ -4,6 +4,7 @@
 # through Zitadel (Secret zot-oidc); OIDC users are identified by email, so grant them in accessControl by email.
 # They mint API keys in the UI for docker/skopeo.
 # No delete for anyone yet: promotion retags, it never removes.
+# puggr/** is closed: only the users its policies name may pull or push, today linus@dataverket.org alone.
 # compat docker2s2 takes Docker's manifest media types as they are: zot refuses them by default, and a mirror copied
 # by digest must keep the upstream's bytes, so registry.k8s.io's lists and Docker Hub's older images stay as pushed.
 apiVersion: v1
@@ -57,6 +58,13 @@ data:
               "defaultPolicy": ["read"],
               "policies": [
                 { "users": ["fabrikk-ci", "nordhost-pipeline", "salmon-pipeline"], "actions": ["read", "create", "update"] }
+              ]
+            },
+            "puggr/**": {
+              "anonymousPolicy": [],
+              "defaultPolicy": [],
+              "policies": [
+                { "users": ["linus@dataverket.org"], "actions": ["read", "create", "update"] }
               ]
             }
           }
