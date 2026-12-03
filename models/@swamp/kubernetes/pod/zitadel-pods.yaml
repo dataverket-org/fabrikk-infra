@@ -1,5 +1,5 @@
 type: '@swamp/kubernetes/pod'
-typeVersion: 2026.08.01.1
+typeVersion: 2026.11.10.1
 id: 3f9cdbce-30c5-4e6e-a393-a5ad76eb8c0a
 name: zitadel-pods
 version: 1

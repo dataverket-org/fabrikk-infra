@@ -1,5 +1,5 @@
 type: '@swamp/kubernetes/node'
-typeVersion: 2026.09.03.1
+typeVersion: 2026.11.10.1
 id: f8268924-6daf-4d38-892e-012a2f048135
 name: dataverket-prod-nodes
 version: 1

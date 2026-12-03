@@ -1,5 +1,5 @@
 type: '@dataverket/openstack/volume'
-typeVersion: 2026.09.18.1
+typeVersion: 2026.11.12.1
 id: 1eb9f6e6-8531-4cff-bfa0-143078553cf9
 name: openstack-volume
 version: 1
