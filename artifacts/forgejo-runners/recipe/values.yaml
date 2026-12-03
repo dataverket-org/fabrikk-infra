@@ -2,7 +2,7 @@
 # serialises inline values, and a null here deletes a chart default (the runner's sample envs).
 # Named here over the chart's own: the chart has no release after the one in git, and its version labels keep its appVersion.
 image:
-  tag: 13.2.2@sha256:a8543a45fe62bebef0534d5c223cf485d3294e6dd2e42a82dbcbfd40c54a6a22
+  tag: 13.3.0@sha256:99467ac759767c1e47088d766dc452d70a64cd737b077e9a374cf97927c2f015
 dind:
   image:
     tag: 29.10.0-dind@sha256:4bbc7223f81db790097c6dea42fb93e05b8fead4f0431fbe6ccaba6e8473201c
