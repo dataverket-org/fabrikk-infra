@@ -66,6 +66,12 @@ survive. The `return` line keeps its quotes: unquoted, nginx reads the invite's 
 bare `https://signal.group/`. The second server block, the default, serves `www.dataverket.org` and takes everything else, probes included, since
 probes arrive addressed to the pod IP. The emptyDir over `/etc/nginx/conf.d` hides the image's `default.conf`.
 
+**Go module paths.** `dataverket.org/felles` is a Go import path: under `/felles`, subpackages included and
+whatever the query, the default server answers 200 with a page holding only a `go-import` meta tag, naming the
+repository `dataverket/felles` on `git.dataverket.org`. The apex's 301 to `www` keeps the path, and `go` follows it.
+The repository may be private; the page tells only where it is. Another module is another `location` like this one,
+shipped with `bin/artifact www --push` and a rollout, since nginx reads the template once at start.
+
 **Rotating the invite** is a new value in `www-secrets.enc.yaml` and a rollout: `envFrom` is read once per
 container start.
 
