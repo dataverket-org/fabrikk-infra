@@ -37,4 +37,11 @@ data:
             index index.html;
             add_header Strict-Transport-Security "max-age=31536000" always;
         }
+
+        # go-import for a Go module path and everything under it, whatever the query (README.md).
+        location ~ ^/felles(/|$) {
+            default_type "text/html; charset=utf-8";
+            add_header Strict-Transport-Security "max-age=31536000" always;
+            return 200 '<!DOCTYPE html>\n<meta name="go-import" content="dataverket.org/felles git https://git.dataverket.org/dataverket/felles">\n';
+        }
     }
