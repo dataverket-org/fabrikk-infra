@@ -15,7 +15,7 @@ as an image volume; the manifests name it by digest.
 | `site/` | The website: `index.html`, its layout in `site.css`, and `static/`, the design system, below |
 | `site.sh` | Builds `site/` into the `www-site` image and writes its digest into `deployment.yaml`; not part of the artifact |
 | `nginx-conf.yaml` | nginx's configuration template, below |
-| `deployment.yaml` | Two nginx-unprivileged replicas, image pinned by digest, the `www-site` image mounted read-only over `/usr/share/nginx/html` |
+| `deployment.yaml` | Two replicas of `nginx/nginx-unprivileged`, the `-alpine-slim` variant, pinned by digest, the `www-site` image mounted read-only over `/usr/share/nginx/html` |
 | `service.yaml` | `www:80` |
 | `httproute.yaml` | Both names on the `https` listener; on `http`, a 301 to https, the apex included; the apex has its own listener and a 301 to `www` |
 | `www-secrets.enc.yaml` | `SIGNAL_GROUP_LINK`, sops-encrypted to the cluster key and the operators |
@@ -54,6 +54,10 @@ files again and run `site.sh`.
 pod. nginx adds `Strict-Transport-Security` to the website's responses so browsers stay on https.
 
 ## nginx
+
+**The image** is `nginx/nginx-unprivileged` on Docker Hub. The project published as `nginxinc/nginx-unprivileged`
+until 1.31.7, in October 2026; that name gets no new build. The `-alpine-slim` variant has no xslt, geoip,
+image-filter or njs module and no curl, and the configuration here uses none of them.
 
 **Why a pod and not a `RequestRedirect` filter.** A Signal invite carries its payload in the URL fragment
 (`https://signal.group/#...`). `RequestRedirect` can rewrite scheme, host, path, port and status, and has no fragment
