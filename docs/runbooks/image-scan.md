@@ -6,8 +6,9 @@ the forge.
 ## Why
 
 The cluster runs upstream images, and an image is as old as the day it was built. `bin/image-scan` scans every
-image the artifacts name with grype, and the workflow `image-scan` runs it every morning at 05:23 UTC, on a change
-to an artifact, and by hand. It fails on two kinds of finding and on nothing else: one on the known-exploited
+image the artifacts name with grype, and the workflow `image-scan` runs it every morning at 05:23 UTC and by hand.
+It does not run on a push: a full scan takes eight minutes of the one runner. A pull request's new image is scanned
+with `bin/image-scan <image>`. It fails on two kinds of finding and on nothing else: one on the known-exploited
 list, and a Critical one its distribution has fixed. Those are the two a person can and should act on. This is
 how each red line is answered.
 

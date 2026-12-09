@@ -1,4 +1,4 @@
-# bin/image-scan every morning, and when an artifact or the accepted list changes: every image the artifacts name,
+# bin/image-scan every morning and by hand, not on a push: every image the artifacts name,
 # scanned with grype; fails on a known-exploited finding and on a Critical one its distribution has fixed
 # (docs/runbooks/image-scan.md). Reads registries and grype's database; no secret, no cluster. grype and jq are
 # pinned by sha256. Runs on dataverket-runner (artifacts/forgejo-runners/README.md).
@@ -6,12 +6,6 @@ name: image-scan
 on:
   schedule:
     - cron: "23 5 * * *"
-  push:
-    paths:
-      - artifacts/**
-      - share/image-scan-accepted
-      - bin/image-scan
-      - .forgejo/workflows/image-scan.yaml
   workflow_dispatch:
 jobs:
   scan:
