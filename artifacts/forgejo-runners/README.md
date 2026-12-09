@@ -7,7 +7,7 @@ as `dataverket-runner` and runs as the chart documents it: an ordinary pod with 
 
 The chart is in git, `recipe/charts/forgejo-runner/`, unlike every other recipe's: the Forgejo project publishes
 no chart repository for it, so kustomize has nothing to pull and reads the directory. It is the tree of
-`code.forgejo.org/forgejo-helm/forgejo-runner` at commit `3ae5398156088d703afb5aefc1d6f38574ab30a6`, chart 0.7.5,
+`code.forgejo.org/forgejo-helm/forgejo-runner` at commit `3e19c7a03f86aebad044d4e3879267f041b17f10`, chart 0.7.5,
 unchanged; `bin/artifact forgejo-runners --check` proves `rendered/` true to it. A new chart version is that
 repository's archive at the new commit, unpacked over the directory. Their volumes are in `docs/storage.md`.
 
