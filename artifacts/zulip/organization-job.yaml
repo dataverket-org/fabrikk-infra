@@ -20,7 +20,7 @@ spec:
       restartPolicy: Never
       containers:
         - name: organization
-          image: ghcr.io/zulip/zulip-server:12.5-0@sha256:9d9913108822c72b8ea2687a3bdb24e2e944e1f0fc4a145f1096936949c8689e
+          image: ghcr.io/zulip/zulip-server:12.6-0@sha256:164499fb203de01ef3facd7acbf4c1e4104b2a86f4fa64923971164f55406e33
           command:
             - sh
             - -c
