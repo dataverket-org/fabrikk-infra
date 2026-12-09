@@ -21,8 +21,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: nginx
-          image: registry.dataverket.org/dataverket/offentlig-data:latest
-          imagePullPolicy: Always
+          image: registry.dataverket.org/dataverket/offentlig-data@sha256:3601b76ec23a43ab837ee5b750ce1773499ca72667cef7fabf758f6f4a7ad01f
           ports:
             - name: http
               containerPort: 8080
