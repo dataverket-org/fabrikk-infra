@@ -20,24 +20,24 @@
       "dependencyDashboardApproval": true
     },
     {
-      "matchManagers": ["helmv3"],
-      "matchUpdateTypes": ["minor", "patch"],
+      "matchManagers": ["helmv3", "helm-values"],
+      "matchUpdateTypes": ["minor", "patch", "digest"],
       "semanticCommitType": "fix"
     },
     {
-      "matchManagers": ["helmv3"],
+      "matchManagers": ["helmv3", "helm-values"],
       "matchUpdateTypes": ["major"],
       "semanticCommitType": "feat"
     },
     {
       "matchManagers": ["custom.regex"],
-      "matchDepNames": ["forgejo"],
+      "matchDepNames": ["forgejo-runner"],
       "matchUpdateTypes": ["patch"],
       "semanticCommitType": "fix"
     },
     {
       "matchManagers": ["custom.regex"],
-      "matchDepNames": ["forgejo"],
+      "matchDepNames": ["forgejo-runner"],
       "matchUpdateTypes": ["major", "minor"],
       "semanticCommitType": "feat"
     },
@@ -75,11 +75,11 @@
       "automerge": true
     },
     {
-      "description": "Use test scope for forgejo ci tests",
+      "description": "Use test scope for forgejo-runner ci tests",
       "matchFileNames": ["ci/*.yaml"],
-      "additionalBranchPrefix": "ci-forgejo-",
+      "additionalBranchPrefix": "ci-forgejo-runner-",
       "semanticCommitType": "ci",
-      "semanticCommitScope": "forgejo",
+      "semanticCommitScope": "forgejo-runner",
       "groupName": "experimental docker digests",
       "extends": ["schedule:daily"]
     },
@@ -102,12 +102,12 @@
   ],
   "customManagers": [
     {
-      "description": "Update forgeo version in chart",
+      "description": "Update forgejo-runner version in chart",
       "customType": "regex",
       "managerFilePatterns": ["Chart.yaml"],
       "matchStrings": ["appVersion: (?<currentValue>.+?)\\s"],
-      "depNameTemplate": "forgejo",
-      "packageNameTemplate": "code.forgejo.org/forgejo/forgejo",
+      "depNameTemplate": "forgejo-runner",
+      "packageNameTemplate": "code.forgejo.org/forgejo/runner",
       "datasourceTemplate": "docker"
     },
     {
