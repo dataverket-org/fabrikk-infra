@@ -43,6 +43,9 @@ gitea:
     # Off since 2026-12-11: every archive or bundle asked for is stored under /data/repo-archive (docs/storage.md).
     repository:
       DISABLE_DOWNLOAD_SOURCE_ARCHIVES: true
+      # A new repository starts without releases, wiki, projects and packages; its owner switches a unit on in Settings.
+      DEFAULT_REPO_UNITS: repo.code,repo.issues,repo.pulls,repo.actions
+      DEFAULT_MIRROR_REPO_UNITS: repo.code,repo.issues
     # The forge signs the merge commits it makes, and nothing else it writes (README.md, decision 036).
     repository.signing:
       FORMAT: ssh
