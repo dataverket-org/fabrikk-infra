@@ -40,6 +40,9 @@ gitea:
       ALLOW_ONLY_EXTERNAL_REGISTRATION: true
       SHOW_REGISTRATION_BUTTON: false
       ENABLE_NOTIFY_MAIL: true
+    # Off since 2026-12-11: every archive or bundle asked for is stored under /data/repo-archive (docs/storage.md).
+    repository:
+      DISABLE_DOWNLOAD_SOURCE_ARCHIVES: true
     # The forge signs the merge commits it makes, and nothing else it writes (README.md, decision 036).
     repository.signing:
       FORMAT: ssh

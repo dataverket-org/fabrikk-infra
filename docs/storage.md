@@ -177,6 +177,13 @@ Written down, not deployed. On 2026-10-04 the first row happened as written: the
 host reboot, archiving failed for two days, and on 2026-10-06 Forgejo's volume filled and took the forge down.
 Deploying this table is the follow-up the incident leaves.
 
+The forge's own volume filled a second time on 2026-12-10, from `/data/repo-archive`. Forgejo stores every source
+archive and bundle a client asks for, and clients asked for `archive/<commit>.bundle` of one commit after another on
+the large mirrors: 2430 files and 8.3 GiB in two days on the 25 GiB volume. The daily cleanup freed the disk, but
+Forgejo's queue stayed broken from the write error until the pod restarted: no CI run on a push, no pull request
+marked merged, no mirror sync. Since 2026-12-11 `DISABLE_DOWNLOAD_SOURCE_ARCHIVES` is on in
+`artifacts/forgejo/recipe/values.yaml`; a clone gives the same content.
+
 | Alert | Threshold | Meaning |
 |---|---|---|
 | CNPG WAL archiving failing | over 2 hours | the hov1 site unreachable; about two days of headroom from the alert |
