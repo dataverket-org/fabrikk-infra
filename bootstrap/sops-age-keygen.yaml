@@ -67,9 +67,9 @@ spec:
               drop: [ALL]
           env:
             - name: AGE_VERSION
-              value: v1.3.2
+              value: v1.4.0
             - name: AGE_SHA256
-              value: cbe24006683f8eb669266162894b9a522a1af52f2665fbc63a4bb032ed26ac10
+              value: 63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd
             - name: KUBECTL_VERSION
               value: v1.37.3
             - name: KUBECTL_SHA256
