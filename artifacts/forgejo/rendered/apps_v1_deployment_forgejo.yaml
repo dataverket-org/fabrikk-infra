@@ -22,7 +22,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/config: 92aae6684d2ad4bcadaec63931f9cde8e4fead0ec8e98682c0f840149cc70734
+        checksum/config: 16f3a7ff2ee4e809b520b8b49888d24cc92d372ea12a93e8f1e3456c373c6f90
         checksum/oauth_0: 0b4377bb0d9531bd935b80592cc02e03afd1bcffc542c24d468087eadcf4c441
       labels:
         app: forgejo
