@@ -1,5 +1,5 @@
 type: '@swamp/kubernetes/pvc'
-typeVersion: 2026.08.01.1
+typeVersion: 2026.11.10.1
 id: 8712c280-7e57-4121-b923-cc41cc1badfe
 name: dataverket-prod-pvcs
 version: 1

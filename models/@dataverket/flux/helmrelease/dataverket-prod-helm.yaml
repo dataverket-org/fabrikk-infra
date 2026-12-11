@@ -1,5 +1,5 @@
 type: '@dataverket/flux/helmrelease'
-typeVersion: 2026.11.10.1
+typeVersion: 2026.11.12.1
 id: 89c99293-d74a-41a6-bac3-5963e85b74cb
 name: dataverket-prod-helm
 version: 1
