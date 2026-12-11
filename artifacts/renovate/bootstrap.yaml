@@ -101,9 +101,9 @@ spec:
             - name: BOT_EMAIL
               value: renovate@noreply.git.dataverket.org
             - name: KUBECTL_VERSION
-              value: v1.36.6
+              value: v1.37.3
             - name: KUBECTL_SHA256
-              value: 29818b6729dc9262b692307470d0558d027725e738be5dd47c760261868a2634
+              value: 9a1b55af2795b25dd288dbef62387db9b5530087ab918d28c6ad067f2e3cb07c
           command:
             - sh
             - -euc
