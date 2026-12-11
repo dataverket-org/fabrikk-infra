@@ -45,9 +45,10 @@ Renovate opens one pull request per artifact, so one pull request is one render 
    | The runner chart's commit | Unpack `https://code.forgejo.org/forgejo-helm/forgejo-runner/archive/<commit>.tar.gz` over `artifacts/forgejo-runners/recipe/charts/forgejo-runner/`, then `bin/artifact forgejo-runners` |
    | A commit in `artifacts/<name>/recipe/source.env` | `bin/artifact <name>` |
    | Renovate's own image in `artifacts/renovate/cronjob.yaml` | Step 2 of `renovate-change.md`: check who signed the image |
+   | `base=` in `artifacts/offentlig-data/image.sh` | `artifacts/offentlig-data/image.sh`, and commit the digest it writes |
    | `KUBECTL_VERSION` in a Job | Set `KUBECTL_SHA256` beside it from `https://dl.k8s.io/release/<version>/bin/linux/amd64/kubectl.sha256` |
    | `KUBECTL_VERSION` or `HELM_VERSION` in `.forgejo/workflows/check.yaml` | These are the versions `rendered/` is made with. Set the SHA-256 beside it, install the same version here, and render every artifact with it |
-   | A chart `version` in a `release.yaml` under `artifacts/` or `infrastructure/` | Nothing to make; Flux installs the chart. Read the chart's notes |
+   | A chart `version` in a `release.yaml` under `artifacts/` or `infrastructure/` | Put the new chart version in zot's mirror first, as the `repo.yaml` beside it says; Flux installs it from there. Read the chart's notes |
    | The version and SHA-256 of jq, age, grype or yq | Nothing to make. Compare the new SHA-256 with the checksum file of the project's release |
    | An action in `.forgejo/workflows/` | Nothing to make. The version is one the forge's actions org holds |
    | A Go module | Nothing to make here; in a repository with a build, its tests |

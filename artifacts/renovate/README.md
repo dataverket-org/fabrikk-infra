@@ -123,8 +123,9 @@ A pin missing under "Detected Dependencies" is a pin `renovate.json` does not co
 
 ### Known limits
 
-- The charts of `artifacts/zitadel/release.yaml` and `infrastructure/envoy/release.yaml` are not watched. They come
-  from the in-cluster mirror, which Renovate does not read. The dashboard reports the failed lookup.
+- The charts of `artifacts/zitadel/release.yaml` and `infrastructure/envoy/release.yaml` come from the in-cluster
+  mirror, which Renovate does not read. Their versions are read upstream, at `charts.zitadel.com` and
+  `docker.io/envoyproxy/gateway-helm`. Renovate changes the version only; a person puts the chart in the mirror.
 - `code.forgejo.org`, `ghcr.io`, `quay.io` and `registry.k8s.io` may give no release time. Then the seven days
   cannot be counted and the image is proposed at once. Renovate's own image is one of these: its rule asks for
   three days, and ghcr.io gives no time to count them from.
