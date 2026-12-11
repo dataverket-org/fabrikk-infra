@@ -71,9 +71,9 @@ spec:
             - name: AGE_SHA256
               value: cbe24006683f8eb669266162894b9a522a1af52f2665fbc63a4bb032ed26ac10
             - name: KUBECTL_VERSION
-              value: v1.36.4
+              value: v1.37.3
             - name: KUBECTL_SHA256
-              value: 8b8f088da2dab964f853b38464033b1be15ede2839eca751482357c45abdd05a
+              value: 9a1b55af2795b25dd288dbef62387db9b5530087ab918d28c6ad067f2e3cb07c
           command:
             - sh
             - -euc
