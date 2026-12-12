@@ -28,7 +28,7 @@ spec:
           initContainers:
             # Stops the run when the bot could reach a default branch (README.md, "What the guard says").
             - name: guard
-              image: ghcr.io/renovatebot/renovate:44.264.1
+              image: ghcr.io/renovatebot/renovate:45.30.3
               command: [node, /guard/guard.mjs]
               env:
                 - name: FORGEJO_API
@@ -47,7 +47,7 @@ spec:
                   readOnly: true
           containers:
             - name: renovate
-              image: ghcr.io/renovatebot/renovate:44.264.1
+              image: ghcr.io/renovatebot/renovate:45.30.3
               env:
                 - name: RENOVATE_GIT_AUTHOR
                   value: Renovate <renovate@noreply.git.dataverket.org>
