@@ -89,7 +89,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: memcached
-          image: memcached:1.6-alpine@sha256:084fb554292d1447bc2c68b80c2331b98834514f56c866bc21a61be3c2ee376d
+          image: memcached:1.6-alpine@sha256:9924dbe5afe16c70bec5e61ff080891a2d7717c4b8ff0326982d0c3639dfd673
           command: ["sh", "-euc"]
           # SASL with one user, zulip@localhost, the name Zulip authenticates as (statefulset.yaml).
           args:
