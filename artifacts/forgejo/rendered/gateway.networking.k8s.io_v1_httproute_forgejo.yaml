@@ -6,9 +6,9 @@ metadata:
     app.kubernetes.io/instance: forgejo
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: forgejo
-    app.kubernetes.io/version: 15.0.12
-    helm.sh/chart: forgejo-17.3.3
-    version: 15.0.12
+    app.kubernetes.io/version: 15.0.13
+    helm.sh/chart: forgejo-17.3.4
+    version: 15.0.13
   name: forgejo
   namespace: forgejo
 spec:
@@ -19,6 +19,29 @@ spec:
     namespace: envoy-system
     sectionName: https
   rules:
+  - backendRefs:
+    - kind: Service
+      name: forgejo-http
+      port: 3000
+    matches:
+    - headers:
+      - name: Cookie
+        type: RegularExpression
+        value: (.*; ?)?(session|persistent)=[^;]+.*
+      path:
+        type: RegularExpression
+        value: /[^/]+/[^/]+/(blame|commit|compare|rss|src/commit|commits/commit)/.*
+  - filters:
+    - requestRedirect:
+        path:
+          replaceFullPath: /user/login
+          type: ReplaceFullPath
+        statusCode: 302
+      type: RequestRedirect
+    matches:
+    - path:
+        type: RegularExpression
+        value: /[^/]+/[^/]+/(blame|commit|compare|rss|src/commit|commits/commit)/.*
   - backendRefs:
     - kind: Service
       name: forgejo-http

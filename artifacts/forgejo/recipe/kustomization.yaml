@@ -9,7 +9,7 @@ kind: Kustomization
 helmCharts:
   - name: forgejo
     repo: oci://code.forgejo.org/forgejo-helm
-    version: 17.3.3
+    version: 17.3.4
     releaseName: forgejo
     namespace: forgejo
     skipTests: true
@@ -29,3 +29,39 @@ patches:
       - op: add
         path: /spec/storageClassName
         value: csi-cinder-sc-delete
+  # The pages that run git over old commits, only for who is signed in: without a session cookie, which Forgejo gives
+  # nobody before a login, they redirect there. Scrapers took the forge down through them on 2026-12-15. raw/commit/
+  # stays open for scripts. Both rules must carry the same path expression.
+  - target:
+      kind: HTTPRoute
+      name: forgejo
+    patch: |-
+      - op: add
+        path: /spec/rules/0
+        value:
+          matches:
+            - path:
+                type: RegularExpression
+                value: /[^/]+/[^/]+/(blame|commit|compare|rss|src/commit|commits/commit)/.*
+              headers:
+                - type: RegularExpression
+                  name: Cookie
+                  value: (.*; ?)?(session|persistent)=[^;]+.*
+          backendRefs:
+            - kind: Service
+              name: forgejo-http
+              port: 3000
+      - op: add
+        path: /spec/rules/1
+        value:
+          matches:
+            - path:
+                type: RegularExpression
+                value: /[^/]+/[^/]+/(blame|commit|compare|rss|src/commit|commits/commit)/.*
+          filters:
+            - type: RequestRedirect
+              requestRedirect:
+                path:
+                  type: ReplaceFullPath
+                  replaceFullPath: /user/login
+                statusCode: 302
