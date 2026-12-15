@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: gateway-helm
-      version: v1.8.2
+      version: v1.8.6
       sourceRef:
         kind: HelmRepository
         name: envoy-repo
@@ -18,5 +18,7 @@ spec:
     remediation:
       retries: 3
   upgrade:
+    # Flux leaves a chart's CRDs alone on an upgrade by default.
+    crds: CreateReplace
     remediation:
       retries: 3
