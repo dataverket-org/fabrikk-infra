@@ -20,6 +20,11 @@ spec:
     remediation:
       retries: 3
   values:
+    # Ahead of the chart's own 4.19.2, which lacks the security fixes of 4.20.3, 4.20.5 and 4.20.8. The login below
+    # is always the same version.
+    image:
+      repository: ghcr.io/zitadel/zitadel
+      tag: v4.20.8
     zitadel:
       configmapConfig:
         # The name people and clients bind to, the upstream's (decisions 031, 034).
@@ -44,6 +49,9 @@ spec:
                   - SYSTEM_OWNER
       masterkeySecretName: zitadel-masterkey
     login:
+      image:
+        repository: ghcr.io/zitadel/zitadel-login
+        tag: v4.20.8
       # The chart's .env without X-Zitadel-Public-Host: with it every browser login would belong to ExternalDomain;
       # without it the browser's own host is the public host, so each name keeps its passkeys and no trusted domain
       # is needed. The audience stays right: the server checks it against ExternalDomain and ExternalPort.
