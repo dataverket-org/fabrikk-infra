@@ -1,0 +1,82 @@
+# The repository pages that run git over history need a login; the latest code, raw files, issues, pull requests, the
+# API and git over HTTPS do not. A scraper took the forge down through them on 2026-12-15. Two routes beside the
+# chart's, for the same host: without a session cookie Envoy redirects to the login and the forge never sees the
+# request; with one, Envoy first asks the forge whether it is signed in, since a started login gives a cookie too.
+# The path expression is the same in both, and longer matches win over the chart's "/".
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: forgejo-history-login
+  namespace: forgejo
+spec:
+  parentRefs:
+    - name: envoy-gateway
+      namespace: envoy-system
+      sectionName: https
+  hostnames:
+    - git.dataverket.org
+  rules:
+    - matches:
+        - path:
+            type: RegularExpression
+            value: /[^/]+/[^/]+/(blame|commits?|compare|rss|graph|activity|search|cherry-pick|(src|media|render)/commit)(/.*)?
+      filters:
+        - type: RequestRedirect
+          requestRedirect:
+            path:
+              type: ReplaceFullPath
+              replaceFullPath: /user/login
+            statusCode: 302
+---
+# GET and HEAD only: Envoy asks with the method of the request, and Forgejo itself demands a login for every POST.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: forgejo-history
+  namespace: forgejo
+spec:
+  parentRefs:
+    - name: envoy-gateway
+      namespace: envoy-system
+      sectionName: https
+  hostnames:
+    - git.dataverket.org
+  rules:
+    - matches:
+        - method: GET
+          path: &path
+            type: RegularExpression
+            value: /[^/]+/[^/]+/(blame|commits?|compare|rss|graph|activity|search|cherry-pick|(src|media|render)/commit)(/.*)?
+          headers: &cookie
+            - type: RegularExpression
+              name: Cookie
+              value: (.*; ?)?(session|persistent)=[^;]+.*
+        - method: HEAD
+          path: *path
+          headers: *cookie
+      backendRefs:
+        - name: forgejo-http
+          port: 3000
+---
+# The question to the forge: /notifications answers 200 to a signed-in session and redirects any other to the login.
+# Envoy appends the path and query asked for, so this one ends in a parameter. Forgejo reads the first q and page it
+# finds: set here, those of a commit list do not turn the answer into a redirect.
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: forgejo-history
+  namespace: forgejo
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: forgejo-history
+  extAuth:
+    failOpen: false
+    headersToExtAuth:
+      - cookie
+    http:
+      path: /notifications?q=unread&page=1&from=
+      backendRefs:
+        - name: forgejo-http
+          port: 3000
