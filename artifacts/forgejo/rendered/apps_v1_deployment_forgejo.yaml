@@ -6,9 +6,9 @@ metadata:
     app.kubernetes.io/instance: forgejo
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: forgejo
-    app.kubernetes.io/version: 15.0.12
-    helm.sh/chart: forgejo-17.3.3
-    version: 15.0.12
+    app.kubernetes.io/version: 15.0.13
+    helm.sh/chart: forgejo-17.3.4
+    version: 15.0.13
   name: forgejo
   namespace: forgejo
 spec:
@@ -22,16 +22,16 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/config: 92aae6684d2ad4bcadaec63931f9cde8e4fead0ec8e98682c0f840149cc70734
+        checksum/config: 3789f049969d217ba22ace3035019a680690464087e40483ab7916646189a77d
         checksum/oauth_0: 0b4377bb0d9531bd935b80592cc02e03afd1bcffc542c24d468087eadcf4c441
       labels:
         app: forgejo
         app.kubernetes.io/instance: forgejo
         app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: forgejo
-        app.kubernetes.io/version: 15.0.12
-        helm.sh/chart: forgejo-17.3.3
-        version: 15.0.12
+        app.kubernetes.io/version: 15.0.13
+        helm.sh/chart: forgejo-17.3.4
+        version: 15.0.13
     spec:
       containers:
       - env:
@@ -51,7 +51,7 @@ spec:
           value: /tmp/gitea
         - name: HOME
           value: /data/gitea/git
-        image: code.forgejo.org/forgejo/forgejo:15.0.12-rootless
+        image: code.forgejo.org/forgejo/forgejo:15.0.13-rootless
         imagePullPolicy: IfNotPresent
         livenessProbe:
           failureThreshold: 10
@@ -103,7 +103,7 @@ spec:
           value: /data
         - name: GITEA_TEMP
           value: /tmp/gitea
-        image: code.forgejo.org/forgejo/forgejo:15.0.12-rootless
+        image: code.forgejo.org/forgejo/forgejo:15.0.13-rootless
         imagePullPolicy: IfNotPresent
         name: init-directories
         resources:
@@ -165,7 +165,7 @@ spec:
             secretKeyRef:
               key: LFS_JWT_SECRET
               name: forgejo-security
-        image: code.forgejo.org/forgejo/forgejo:15.0.12-rootless
+        image: code.forgejo.org/forgejo/forgejo:15.0.13-rootless
         imagePullPolicy: IfNotPresent
         name: init-app-ini
         resources:
@@ -185,7 +185,7 @@ spec:
           name: inline-config-sources
       - command:
         - /usr/sbin/configure_ssh_signing.sh
-        image: code.forgejo.org/forgejo/forgejo:15.0.12-rootless
+        image: code.forgejo.org/forgejo/forgejo:15.0.13-rootless
         imagePullPolicy: IfNotPresent
         name: configure-ssh-signing
         resources:
@@ -238,7 +238,7 @@ spec:
               name: forgejo-admin
         - name: GITEA_ADMIN_PASSWORD_MODE
           value: keepUpdated
-        image: code.forgejo.org/forgejo/forgejo:15.0.12-rootless
+        image: code.forgejo.org/forgejo/forgejo:15.0.13-rootless
         imagePullPolicy: IfNotPresent
         name: configure-gitea
         resources:
