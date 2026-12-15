@@ -16,3 +16,8 @@ CVE-2026-4738 docker.io/curlimages/curl 2026-12-22 no release carries zlib 1.4 y
 # 29.10.0 on 0.55.0 to 0.58.0. Checked 2026-11-22.
 GO-2026-6612 code.forgejo.org/forgejo/runner 2026-12-22 no runner release is built on x/net 0.60.0 yet
 GO-2026-6612 docker.io/library/docker 2026-12-22 runc and containerd in no docker release are built on x/net 0.60.0 yet
+
+# Node 24.22.1 fixes it, and no 12.x image of Zulip carries it; 13.5-0 does. Node there runs only the KaTeX server,
+# which listens on localhost in the pod and whose one client, Django, sends it plain form data. Checked 2026-12-15 on
+# 12.7-0.
+CVE-2026-111497 ghcr.io/zulip/zulip-server 2027-01-14 only the KaTeX server on localhost runs on Node; move to 13.x
