@@ -124,3 +124,14 @@ Job with `QUARANTINE_DAYS=0`. The forge's "never" timestamp, year 1, counts as l
 
 Both pods run curl's image pinned by digest as its unprivileged user; jq and kubectl are release binaries fetched
 by pinned version and verified by sha256, so neither needs root or a package manager.
+
+## What needs a login
+
+Anyone can read the latest code, files at a branch or tag, raw files, issues and pull requests, use the API, and clone
+over HTTPS. The pages that run git over history need a login: blame, commits and commit lists, compare, the branch
+feeds, the graph, activity, code search, and files at a commit. A scraper overloaded the forge through them on
+2026-12-15.
+
+`artifacts/forgejo/history-login.yaml` does this in Envoy, before the forge. A request without a session cookie is
+redirected to the login and never reaches the forge. With one, Envoy first asks the forge whether the session is signed
+in. After that login a person lands on their notifications or the front page, not on the page they asked for.
