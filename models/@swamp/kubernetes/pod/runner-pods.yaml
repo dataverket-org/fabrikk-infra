@@ -1,5 +1,5 @@
 type: '@swamp/kubernetes/pod'
-typeVersion: 2026.08.01.1
+typeVersion: 2026.11.10.1
 id: 5ecbedef-0ecd-4ef3-8f53-b8c27b3daacb
 name: runner-pods
 version: 1

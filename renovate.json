@@ -182,6 +182,17 @@
       "datasourceTemplate": "git-refs"
     },
     {
+      "description": "The nginx base of the offentlig-data image, by tag and digest (artifacts/offentlig-data/README.md)",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^artifacts/offentlig-data/image\\.sh$/"
+      ],
+      "matchStrings": [
+        "\\nbase=(?<depName>[^:\\s]+):(?<currentValue>[^@\\s]+)@(?<currentDigest>sha256:[a-f0-9]{64})"
+      ],
+      "datasourceTemplate": "docker"
+    },
+    {
       "description": "kubectl and helm in the check workflow, the versions rendered/ is made with: the version only, the SHA-256 is a person's",
       "customType": "regex",
       "managerFilePatterns": [
@@ -301,7 +312,10 @@
         "quay.io/**",
         "registry.k8s.io/**"
       ],
-      "minimumReleaseAgeBehaviour": "timestamp-optional"
+      "minimumReleaseAgeBehaviour": "timestamp-optional",
+      "prBodyNotes": [
+        "This registry gives no release time, so the seven days were not counted and `renovate/stability-days` is green whatever the age. Read the release date on the project's page before the merge (`docs/runbooks/renovate-pull-request.md`, step 1)."
+      ]
     },
     {
       "description": "Renovate's own image: a pull request of its own, on Mondays. The three days count only when ghcr.io gives a release time (artifacts/renovate/README.md, Known limits)",
@@ -349,6 +363,49 @@
       "overrideDatasource": "forgejo-tags",
       "registryUrls": [
         "https://git.dataverket.org"
+      ]
+    },
+    {
+      "description": "The vendored CloudNativePG manifests are pinned in share/vendor.sh and in artifacts/cnpg/kustomization.yaml, and both files move together (decision 035)",
+      "matchDepNames": [
+        "cloudnative-pg",
+        "plugin-barman-cloud"
+      ],
+      "groupName": "cnpg",
+      "groupSlug": "artifact-cnpg"
+    },
+    {
+      "description": "Zitadel's chart is read by the cluster from zot's mirror, which Renovate cannot reach; its versions are read where the mirror's copy comes from",
+      "matchPackageNames": [
+        "zot.zot.svc.cluster.local:5000/mirror/charts.zitadel.com/zitadel"
+      ],
+      "overrideDatasource": "helm",
+      "overridePackageName": "zitadel",
+      "registryUrls": [
+        "https://charts.zitadel.com"
+      ],
+      "prBodyNotes": [
+        "The cluster reads this chart from zot's mirror. Put the new version there before the artifact is pushed, as `artifacts/zitadel/repo.yaml` says."
+      ]
+    },
+    {
+      "description": "Envoy Gateway's chart, likewise: the mirror's copy comes from docker.io",
+      "matchPackageNames": [
+        "zot.zot.svc.cluster.local:5000/mirror/docker.io/envoyproxy/gateway-helm"
+      ],
+      "overridePackageName": "docker.io/envoyproxy/gateway-helm",
+      "prBodyNotes": [
+        "The cluster reads this chart from zot's mirror. Copy the new version there before the merge, as `infrastructure/envoy/repo.yaml` says; Flux applies this file from git."
+      ]
+    },
+    {
+      "description": "The offentlig-data image stays on nginx's stable line, the even minors; image.sh then writes the digest",
+      "matchFileNames": [
+        "artifacts/offentlig-data/image.sh"
+      ],
+      "allowedVersions": "/^\\d+\\.\\d*[02468]\\.\\d+-alpine-slim$/",
+      "prBodyNotes": [
+        "Run `artifacts/offentlig-data/image.sh` on this branch and commit the digest it writes into `deployment.yaml`."
       ]
     },
     {

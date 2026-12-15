@@ -1,5 +1,5 @@
 type: '@swamp/kubernetes/pod'
-typeVersion: 2026.08.01.1
+typeVersion: 2026.11.10.1
 id: 8e3f9af9-15d3-43f5-8abd-9fb8a622f7f9
 name: zot-pods
 version: 1

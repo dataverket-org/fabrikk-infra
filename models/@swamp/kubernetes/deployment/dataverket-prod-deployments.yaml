@@ -1,5 +1,5 @@
 type: '@swamp/kubernetes/deployment'
-typeVersion: 2026.08.01.1
+typeVersion: 2026.11.10.1
 id: f9930aae-30cf-4e8c-af95-743fb93c1f5a
 name: dataverket-prod-deployments
 version: 1
