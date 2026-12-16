@@ -3,6 +3,8 @@
 # chart's, for the same host: without a session cookie Envoy redirects to the login and the forge never sees the
 # request; with one, Envoy first asks the forge whether it is signed in, since a started login gives a cookie too.
 # The path expression is the same in both, and longer matches win over the chart's "/".
+# Both match GET and HEAD only: a form on such a page, as the one that makes a pull request, posts to the same path,
+# and Forgejo itself demands a login for every POST.
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
@@ -17,9 +19,12 @@ spec:
     - git.dataverket.org
   rules:
     - matches:
-        - path:
+        - method: GET
+          path: &path
             type: RegularExpression
             value: /[^/]+/[^/]+/(blame|commits?|compare|rss|graph|activity|search|cherry-pick|(src|media|render)/commit)(/.*)?
+        - method: HEAD
+          path: *path
       filters:
         - type: RequestRedirect
           requestRedirect:
@@ -28,7 +33,6 @@ spec:
               replaceFullPath: /user/login
             statusCode: 302
 ---
-# GET and HEAD only: Envoy asks with the method of the request, and Forgejo itself demands a login for every POST.
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
