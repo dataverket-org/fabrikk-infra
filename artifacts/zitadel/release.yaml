@@ -24,7 +24,7 @@ spec:
     # is always the same version.
     image:
       repository: ghcr.io/zitadel/zitadel
-      tag: v4.20.8
+      tag: v4.23.2
     zitadel:
       configmapConfig:
         # The name people and clients bind to, the upstream's (decisions 031, 034).
@@ -51,7 +51,7 @@ spec:
     login:
       image:
         repository: ghcr.io/zitadel/zitadel-login
-        tag: v4.20.8
+        tag: v4.23.2
       # The chart's .env without X-Zitadel-Public-Host: with it every browser login would belong to ExternalDomain;
       # without it the browser's own host is the public host, so each name keeps its passkeys and no trusted domain
       # is needed. The audience stays right: the server checks it against ExternalDomain and ExternalPort.
