@@ -35,7 +35,7 @@ jobs:
       - uses: actions/checkout@v7
       - name: Install yq, kubectl and helm
         env:
-          KUBECTL_VERSION: v1.37.3
+          KUBECTL_VERSION: v1.38.0
           KUBECTL_SHA256: 9a1b55af2795b25dd288dbef62387db9b5530087ab918d28c6ad067f2e3cb07c
           HELM_VERSION: v4.3.2
           HELM_SHA256: d1c0278d46beab79582d7e50f5b3dc206944ba8e577cde618513fd07daa53983
