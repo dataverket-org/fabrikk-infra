@@ -89,7 +89,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: memcached
-          image: memcached:1.6-alpine@sha256:084fb554292d1447bc2c68b80c2331b98834514f56c866bc21a61be3c2ee376d
+          image: memcached:1.6-alpine@sha256:6cddaa7796e9322de7ca2778b48ed7878c51b6514acaa68773f3282a75c76f32
           command: ["sh", "-euc"]
           # SASL with one user, zulip@localhost, the name Zulip authenticates as (statefulset.yaml).
           args:
@@ -160,7 +160,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: valkey
-          image: valkey/valkey:9.1-alpine@sha256:48332870af354a799964c0012ae1194a0bf2bf894eb508f945810596dc2d8d11
+          image: valkey/valkey:9.2-alpine@sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c
           command: ["sh", "-euc"]
           args:
             - exec valkey-server --requirepass "$REDIS_PASSWORD" --save '' --appendonly no
